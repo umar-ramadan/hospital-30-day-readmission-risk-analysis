@@ -108,6 +108,16 @@ The raw dataset (`500,000 rows × 15 columns`) underwent a logged, non-destructi
 * **Univariate Testing ($\alpha = 0.05$):** Chi-square tests of independence with Cramér's $V$ for categorical variables; Welch's two-sample $t$-tests (unequal variances) with pooled Cohen's $d$ for numerical variables.
 * **Preprocessing & Split:** Stratified 80:20 train-test split (`400,000` train / `100,000` test, `random_state=42`). Categorical variables were dummy-encoded (`drop_first=True`, yielding 42 features), and numerical features were standardised using `StandardScaler` fit exclusively on the training set.
 * **Algorithm:** `LogisticRegression(class_weight="balanced", max_iter=2000)`.
+---
+
+## 6. Limitations
+
+* **Synthetic Data Generation:** Patterns reflect the AI data generator rather than real patient physiology or hospital operations.
+* **Imputation Artifacts:** Mean imputation placed all 29,965 missing age records into the `65+` cohort and concentrated imputed haemoglobin/creatinine values at distribution centres, potentially attenuating true variance.
+* **Unresolved Disposition Anomaly:** Retaining the 9,936 `"Expired"` records with readmission outcomes introduces noise into discharge-disposition estimates.
+* **Distributional Skew & Multiple Testing:** Length of stay is heavily right-skewed (skewness 7.51), and 14 univariate hypothesis tests were performed without Bonferroni/FDR adjustment.
+
+---  
 
 ---
 
