@@ -1,100 +1,120 @@
 # Hospital 30-Day Readmission Risk Analysis
 
-## Project Overview
+**Healthcare Data Analytics Project | Python, Data Cleaning, Statistical Analysis & Machine Learning**
 
-Hospital readmissions within 30 days of discharge can increase healthcare costs, occupy hospital beds, and add to staff workloads. They may also highlight opportunities to improve discharge planning and follow-up care.
+> **Disclaimer:** This project uses a synthetic, fictional dataset of 500,000 hospital patient records generated with Claude AI for analytical demonstration. The findings describe patterns within this dataset only—they do not show real-world clinical effects, establish causation, provide clinical evidence, or constitute medical advice.
 
-This project analyzes a synthetic dataset of 500,000 hospital patient records, generated using Claude AI, to investigate factors associated with 30-day hospital readmission.
+---
 
-Using Python, the project combines data cleaning, exploratory data analysis, statistical hypothesis testing, and logistic regression to examine readmission patterns and evaluate how well the model distinguishes between readmitted and non-readmitted patients.
+## 1. Project Overview & Business Problem
 
-## Full Project Report
+Hospitals aim to reduce 30-day readmissions because unplanned returns increase healthcare costs, occupy scarce inpatient beds, add to clinical staff workload, and often indicate gaps in discharge planning or post-discharge follow-up.
 
-[View Full Hospital Readmission Analysis Report (PDF)](https://github.com/umar-ramadan/hospital-30-day-readmission-risk-analysis/blob/main/Hospital_30-Day_Readmission_Risk_Analysis_Report%20(1).pdf)
+Using a synthetic dataset of **500,000 hospital patient records**, this project answers two core questions:
+1. **Risk Factor Identification:** Which patient and hospital-stay characteristics are associated with 30-day readmission, and how large are the practical differences?
+2. **Predictive Feasibility:** How accurately can all 13 clinical and demographic factors together predict whether an individual patient will be readmitted?
+
+**Tools & Libraries:** Python 3, pandas, NumPy, SciPy, scikit-learn, Matplotlib, Jupyter Notebook
+
+---
+
+## 2. Project Files
+
+* [View Full Project Report (PDF)](Readmission_Risk_Analysis_Report.pdf)
+* [View Dirty (Raw) Dataset (CSV)](Dirty_Readmission_Risk_Analysis_Dataset.csv) 
+* [View Cleaned Dataset (CSV)](Cleaned_Readmission_Risk_Analysis_Dataset.csv) 
+* [View Analysis Notebook (ipynb)](Readmission_Risk_Analysis_Code.ipynb)
+  
 
 
-## Project Objectives
+## 3. Key Findings
 
-- Assess and clean the dataset.
-- Handle missing values using appropriate imputation methods.
-- Examine patient characteristics and readmission patterns.
-- Test associations between patient and admission characteristics and 30-day readmission.
-- Apply logistic regression and evaluate its classification performance.
-- Communicate findings and acknowledge analytical limitations.
+### Statistical Associations (Univariate Analysis)
+Overall, **145,413 patients (29.08%)** were readmitted within 30 days. Because the sample size is very large ($N = 500,000$), even negligible differences achieve statistical significance ($p < 0.001$). Effect sizes (Cohen's $d$ and Cramér's $V$) were therefore evaluated alongside $p$-values:
 
-## Dataset Overview
+| Variable | Mean (Not Readmitted) | Mean (Readmitted) | Effect Size (Cohen's $d$) | Interpretation |
+| :--- | :---: | :---: | :---: | :--- |
+| **Age (years)** | 66.53 | 69.59 | **0.214** | Small effect (strongest factor) |
+| **Previous admissions** | 1.16 | 1.30 | **0.130** | Very small effect |
+| **Comorbidity count** | 2.44 | 2.64 | **0.126** | Very small effect |
+| **Length of stay (days)** | 5.20 | 5.93 | **0.123** | Very small effect |
+| **Number of medications** | 9.99 | 10.02 | **0.011** | Negligible (significant due to sample size) |
+| **Haemoglobin (g/dL)** | 12.50 | 12.49 | **-0.004** | Not significant ($p = 0.180$) |
+| **Creatinine (mg/dL)** | 1.0127 | 1.0123 | **-0.001** | Not significant ($p = 0.845$) |
 
-The synthetic dataset contains 500,000 patient records and includes the following 13 factors:
+* **Categorical Factors:** Primary diagnosis ($V = 0.052$), discharge disposition ($V = 0.030$), and admission type ($V = 0.018$) were statistically associated with readmission, though all associations were weak or negligible. Gender ($p = 0.606$), race ($p = 0.132$), and insurance type ($p = 0.543$) showed no significant association.
+* **High-Risk Subgroups:**
+  * **Age:** Readmission rose steadily from **18.34%** (ages 18–24) to **31.83%** (ages 65+).
+  * **Utilisation & Complexity:** Rates climbed from **26.3%** (0 prior admissions) to **39.4%** (5+ prior admissions), and from **25.2%** (0 comorbidities) to **37.6%** (7+ comorbidities).
+  * **Clinical Pathways:** COPD (**32.48%**), sepsis (**32.38%**), acute myocardial infarction (**32.31%**), and heart failure (**32.06%**) had the highest readmission rates compared to ~27% for all other diagnoses. Patients discharged **Against Medical Advice** had the highest discharge-route readmission rate (**34.97%**).
 
-- Age
-- Gender
-- Race
-- Admission type
-- Length of stay
-- Primary diagnosis
-- Previous admissions
-- Number of medications
-- Comorbidity count
-- Discharge disposition
-- Haemoglobin level
-- Creatinine level
-- Insurance type
+### Predictive Performance (Multivariable Logistic Regression)
+A class-balanced Binary Logistic Regression model trained on 400,000 patients (42 encoded features) and evaluated on 100,000 unseen test patients achieved:
 
-## Tools and Technologies
+| Metric | Test Set Result | Benchmark / Context |
+| :--- | :---: | :--- |
+| **ROC-AUC** | **0.593** | Only slightly above random chance (0.500) |
+| **Recall (Readmitted)** | **55.0%** | Captures just over half of actual readmissions |
+| **Precision (Readmitted)** | **34.9%** | Modest lift over the 29.1% baseline readmission rate |
+| **F1-Score (Readmitted)** | **0.427** | Reflects trade-off between recall and false positives |
+| **Accuracy** | **57.0%** | A naive majority-class baseline ("Not Readmitted") scores 70.9% |
 
-- Python
-- Pandas
-- Statistical hypothesis testing
-- Logistic regression
-- Model evaluation
-- Data visualization
+* **Adjusted Predictors:** Holding other variables constant, **age** remained the strongest predictor (OR **1.248** per 1 SD increase), followed by **previous admissions** (OR **1.139**), **comorbidity count** (OR **1.134**), and **length of stay** (OR **1.123**).
+* **Core Takeaway:** Identifying variables that are statistically associated with readmission at the population level does not mean those same variables can reliably predict an individual patient's outcome.
 
-## Statistical Methods
+---
 
-The analysis used:
+## 4. Illustrative Recommendations & Next Steps
 
-- Descriptive statistics
-- Chi-square tests
-- Independent-samples t-tests
-- Mann–Whitney U test
-- Logistic regression
-- ROC-AUC for model evaluation
+### Operational Recommendations (Illustrative)
+* **Prioritise Older Adults (65+):** Focus transitional care and post-discharge follow-up resources on older inpatient cohorts.
+* **Case Management Triggers:** Flag patients with **2+ prior admissions** or high comorbidity burdens for intensive care coordination.
+* **Diagnosis-Specific Discharge Pathways:** Build targeted discharge protocols for **COPD, sepsis, acute MI, and heart failure**.
+* **High-Risk Discharge Handovers:** Strengthen follow-up workflows for patients leaving **Against Medical Advice** or transferring to **Skilled Nursing Facilities**.
+* **Avoid Over-Reliance on Weak Predictors:** Do not deploy the standalone logistic regression model for individual patient triage, and avoid stratifying support by non-predictive variables (gender, race, insurance, haemoglobin, creatinine).
 
-## Key Findings
+### Technical Next Steps
+1. **Statistical Inference in Modelling:** Re-fit the logistic regression using `statsmodels` to obtain adjusted $p$-values and 95% confidence intervals alongside odds ratios.
+2. **Non-Parametric & Post-Hoc Testing:** Run a Mann-Whitney $U$ test for heavily skewed length of stay (skewness 7.51) and pairwise post-hoc tests across diagnoses and discharge routes.
+3. **Non-Linear Models & Validation:** Benchmark tree-based ensembles (Random Forest, Gradient Boosting), tune classification thresholds, and apply $k$-fold cross-validation.
+4. **Real-World Validation:** Validate the pipeline on multi-centre clinical records (including Nigerian teaching hospitals) enriched with lab trends, medication adherence, and outpatient follow-up data.
 
-### 1. Overall Readmission Rate
+---
 
-A total of 145,413 patients were readmitted within 30 days, representing 29.08% of the dataset.
+## 5. Methodology & Reproducibility
 
-### 2. Factors Associated with Readmission
+<details>
+<summary><strong>Click to expand Data Cleaning, Imputation & Modelling Details</strong></summary>
 
-Age, admission type, length of stay, primary diagnosis, previous admissions, comorbidity count, number of medications, and discharge disposition showed statistically significant associations with readmission.
+### Data Cleaning Pipeline
+The raw dataset (`500,000 rows × 15 columns`) underwent a logged, non-destructive cleaning workflow:
+* **Schema & Labels:** Renamed `Comorbidity_index` → `Comorbidity_Count` and corrected `Creatinine` unit label from `g/dL` to `mg/dL`. Removed the uninformative `Patient_ID` placeholder column and engineered a 5-tier `Age_Group` feature.
+* **Duplicates & Outliers:** Confirmed **0 duplicate rows**. Flagged **72,792 statistical outliers** across all 7 numerical variables using the $1.5 \times \text{IQR}$ rule and retained all of them as plausible clinical extremes.
+* **Data Anomalies:** Documented **9,936 `"Expired"` patients** who had a recorded readmission outcome (2,883 marked readmitted); retained records due to missing data-dictionary definitions and noted as a limitation.
+* **Missing Data Handling (184,715 total missing cells; 0 records dropped):**
 
-Gender, race, haemoglobin level, creatinine level, and insurance type did not show statistically significant associations in the reported analyses.
+| Variable | Missing % | Imputation / Handling Method |
+| :--- | :---: | :--- |
+| **Age** | 5.99% | Mean imputation (`67.42 years`) |
+| **Haemoglobin** | 11.98% | Mean imputation (`12.50 g/dL`) |
+| **Creatinine** | 9.97% | Median imputation (`0.90 mg/dL`, right-skewed) |
+| **Gender, Race, Insurance** | 4.02%, 2.94%, 2.03% | Explicitly categorised as `"Unknown"` |
 
-### 3. Age and Readmission
+### Statistical & Machine Learning Setup
+* **Univariate Testing ($\alpha = 0.05$):** Chi-square tests of independence with Cramér's $V$ for categorical variables; Welch's two-sample $t$-tests (unequal variances) with pooled Cohen's $d$ for numerical variables.
+* **Preprocessing & Split:** Stratified 80:20 train-test split (`400,000` train / `100,000` test, `random_state=42`). Categorical variables were dummy-encoded (`drop_first=True`, yielding 42 features), and numerical features were standardised using `StandardScaler` fit exclusively on the training set.
+* **Algorithm:** `LogisticRegression(class_weight="balanced", max_iter=2000)`.
 
-Readmission rates increased from 18.34% among patients aged 18–24 to 31.83% among patients aged 65 and above.
+</details>
 
-### 4. Logistic Regression Performance
+### How to Run Locally
+```bash
+# 1. Clone the repository
+git clone [https://github.com/umar-ramadan/hospital-30-day-readmission-risk-analysis.git](https://github.com/umar-ramadan/hospital-30-day-readmission-risk-analysis.git)
+cd hospital-30-day-readmission-risk-analysis
 
-The logistic regression model achieved an ROC-AUC of 0.55, indicating limited ability to distinguish between patients who were readmitted and those who were not.
+# 2. Install dependencies
+pip install pandas numpy scipy scikit-learn matplotlib jupyter
 
-Although several variables showed statistically significant associations with readmission, the large sample size means statistical significance should not be confused with practical importance.
-
-## Limitations
-
-- The dataset is synthetic and does not represent actual patient records.
-- The findings demonstrate analytical methods rather than real-world clinical outcomes.
-- Associations do not establish causation.
-- The model's ROC-AUC of 0.55 indicates weak discrimination and limits its usefulness as a predictive model.
-
-## Project Report
-
-The full project report will be available in this repository.
-
-## Conclusion
-
-This project demonstrates a healthcare data analytics workflow involving data cleaning, missing-value imputation, exploratory analysis, statistical hypothesis testing, and logistic regression evaluation.
-
-The results highlight the importance of assessing both statistical significance and model performance when analyzing healthcare data.
+# 3. Launch the analysis notebook
+jupyter notebook Readmission_Risk_Analysis_Code.ipynb
