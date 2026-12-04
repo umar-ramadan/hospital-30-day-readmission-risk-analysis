@@ -25,6 +25,8 @@ Using a synthetic dataset of **500,000 hospital patient records**, this project 
 * [View Cleaned Dataset (CSV)](Cleaned_Readmission_Risk_Analysis_Dataset.csv) 
 * [View Analysis Notebook (ipynb)](Readmission_Risk_Analysis_Code.ipynb)
   
+ <img width="1246" height="1436" alt="page_31_img_0_FormXob 96757f75e60cfab0dc1316c140c45dca" src="https://github.com/user-attachments/assets/6bd0a1b8-c6fc-4844-a4c3-0f87512925a5" />
+ 
 
 
 ## 3. Key Findings
@@ -118,3 +120,4 @@ pip install pandas numpy scipy scikit-learn matplotlib jupyter
 
 # 3. Launch the analysis notebook
 jupyter notebook Readmission_Risk_Analysis_Code.ipynb
+<img width="1246" height="1436" alt="page_31_img_0_FormXob 96757f75e60cfab0dc1316c140c45dca" src="https://github.com/user-attachments/assets/9e2bb9e3-bc71-421e-88a2-3eb49f8eb807" />
