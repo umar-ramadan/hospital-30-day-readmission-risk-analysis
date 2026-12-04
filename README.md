@@ -112,7 +112,7 @@ The raw dataset (`500,000 rows × 15 columns`) underwent a logged, non-destructi
 ---
 
 **Author:** Nrs Umar Ramadan — Healthcare / Clinical Data Analyst | Registered Nurse  
-**Connect:** [LinkedIn](https://www.linkedin.com/in/umar-ramadan-b11a1a445) | [Email](umarramadan206@gmail.com)
+**Connect:** [LinkedIn](https://www.linkedin.com/in/umar-ramadan-b11a1a445) | [Email](mailto:umarramadan206@gmail.com)
 
 
 
