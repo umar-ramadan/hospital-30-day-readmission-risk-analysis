@@ -92,7 +92,7 @@ A class-balanced Binary Logistic Regression model trained on 400,000 patients (4
 
 ### Data Cleaning Pipeline
 The raw dataset (`500,000 rows × 15 columns`) underwent a logged, non-destructive cleaning workflow:
-* **Schema & Labels:** Renamed `Comorbidity_index` → `Comorbidity_Count` and corrected `Creatinine` unit label from `g/dL` to `mg/dL`. Removed the uninformative `Patient_ID` placeholder column and engineered a 5-tier `Age_Group` feature.
+* **Schema & Labels:** Renamed `Comorbidity_index` → `Comorbidity_Count` and corrected `Creatinine` unit label from `g/dL` to `mg/dL`. Removed the uninformative `Patient_ID` placeholder column and engineered an`Age_Group` feature.
 * **Duplicates & Outliers:** Confirmed **0 duplicate rows**. Flagged **72,792 statistical outliers** across all 7 numerical variables using the $1.5 \times \text{IQR}$ rule and retained all of them as plausible clinical extremes.
 * **Data Anomalies:** Documented **9,936 `"Expired"` patients** who had a recorded readmission outcome (2,883 marked readmitted); retained records due to missing data-dictionary definitions and noted as a limitation.
 * **Missing Data Handling (184,715 total missing cells; 0 records dropped):**
@@ -109,22 +109,10 @@ The raw dataset (`500,000 rows × 15 columns`) underwent a logged, non-destructi
 * **Preprocessing & Split:** Stratified 80:20 train-test split (`400,000` train / `100,000` test, `random_state=42`). Categorical variables were dummy-encoded (`drop_first=True`, yielding 42 features), and numerical features were standardised using `StandardScaler` fit exclusively on the training set.
 * **Algorithm:** `LogisticRegression(class_weight="balanced", max_iter=2000)`.
 
-</details>
+---
 
-### How to Run Locally
-```bash
-# 1. Clone the repository
-git clone [https://github.com/umar-ramadan/hospital-30-day-readmission-risk-analysis.git](https://github.com/umar-ramadan/hospital-30-day-readmission-risk-analysis.git)
-cd hospital-30-day-readmission-risk-analysis
-
-# 2. Install dependencies
-pip install pandas numpy scipy scikit-learn matplotlib jupyter
-
-# 3. Launch the analysis notebook
-jupyter notebook Readmission_Risk_Analysis_Code.ipynb
-
-
-
+**Author:** Nrs Umar Ramadan — Healthcare / Clinical Data Analyst | Registered Nurse  
+**Connect:** [LinkedIn](https://www.linkedin.com/in/umar-ramadan-b11a1a445) | [Email](umarramadan206@gmail.com)
 
 
 
