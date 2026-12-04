@@ -21,11 +21,9 @@ Using a synthetic dataset of **500,000 hospital patient records**, this project 
 ## 2. Project Files
 
 * [View Full Project Report (PDF)](Readmission_Risk_Analysis_Report.pdf)
-* [View Dirty (Raw) Dataset (CSV)](Dirty_Readmission_Risk_Analysis_Dataset.csv) 
-* [View Cleaned Dataset (CSV)](Cleaned_Readmission_Risk_Analysis_Dataset.csv) 
+* [View Dirty (Raw) Dataset (ZIP)](Dirty_Readmission_Risk_Analysis_Dataset.zip) 
+* [View Cleaned Dataset (ZIP)](Cleaned_Readmission_Risk_Analysis_Dataset.zip) 
 * [View Analysis Notebook (ipynb)](Readmission_Risk_Analysis_Code.ipynb)
-  
- <img width="1246" height="1436" alt="page_31_img_0_FormXob 96757f75e60cfab0dc1316c140c45dca" src="https://github.com/user-attachments/assets/6bd0a1b8-c6fc-4844-a4c3-0f87512925a5" />
  
 
 
@@ -43,6 +41,8 @@ Overall, **145,413 patients (29.08%)** were readmitted within 30 days. Because t
 | **Number of medications** | 9.99 | 10.02 | **0.011** | Negligible (significant due to sample size) |
 | **Haemoglobin (g/dL)** | 12.50 | 12.49 | **-0.004** | Not significant ($p = 0.180$) |
 | **Creatinine (mg/dL)** | 1.0127 | 1.0123 | **-0.001** | Not significant ($p = 0.845$) |
+<img width="1401" height="581" alt="effect_sizes_Chart_for_Readmission_Risk_Analysis" src="https://github.com/user-attachments/assets/24f1c64d-4e6d-43da-b129-c762d3b8f4fc" />
+
 
 * **Categorical Factors:** Primary diagnosis ($V = 0.052$), discharge disposition ($V = 0.030$), and admission type ($V = 0.018$) were statistically associated with readmission, though all associations were weak or negligible. Gender ($p = 0.606$), race ($p = 0.132$), and insurance type ($p = 0.543$) showed no significant association.
 * **High-Risk Subgroups:**
@@ -60,6 +60,8 @@ A class-balanced Binary Logistic Regression model trained on 400,000 patients (4
 | **Precision (Readmitted)** | **34.9%** | Modest lift over the 29.1% baseline readmission rate |
 | **F1-Score (Readmitted)** | **0.427** | Reflects trade-off between recall and false positives |
 | **Accuracy** | **57.0%** | A naive majority-class baseline ("Not Readmitted") scores 70.9% |
+<img width="1246" height="1436" alt="Odd_Ratios_Chart_for_Readmission_Risk_Analysis" src="https://github.com/user-attachments/assets/f7674ffc-76b1-4721-94dd-4c592b4587c4" />
+
 
 * **Adjusted Predictors:** Holding other variables constant, **age** remained the strongest predictor (OR **1.248** per 1 SD increase), followed by **previous admissions** (OR **1.139**), **comorbidity count** (OR **1.134**), and **length of stay** (OR **1.123**).
 * **Core Takeaway:** Identifying variables that are statistically associated with readmission at the population level does not mean those same variables can reliably predict an individual patient's outcome.
@@ -120,4 +122,11 @@ pip install pandas numpy scipy scikit-learn matplotlib jupyter
 
 # 3. Launch the analysis notebook
 jupyter notebook Readmission_Risk_Analysis_Code.ipynb
-<img width="1246" height="1436" alt="page_31_img_0_FormXob 96757f75e60cfab0dc1316c140c45dca" src="https://github.com/user-attachments/assets/9e2bb9e3-bc71-421e-88a2-3eb49f8eb807" />
+
+
+
+
+
+
+
+
